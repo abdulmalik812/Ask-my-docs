@@ -1,0 +1,382 @@
+ACME CORPORATION — INTERNAL TECHNOLOGY & INFRASTRUCTURE GUIDE
+==============================================================
+Version: 4.2
+Last Updated: February 28, 2025
+Document ID: IT-GUIDE-2025-v4.2
+Classification: Internal Use Only
+
+TABLE OF CONTENTS
+-----------------
+1. Development Environment Setup
+2. Source Code Management
+3. CI/CD Pipeline
+4. Cloud Infrastructure (AWS)
+5. Database Administration
+6. API Design Standards
+7. Security & Compliance
+8. Monitoring & Alerting
+9. Incident Response Procedures
+10. On-Call Rotation & Escalation
+
+
+1. DEVELOPMENT ENVIRONMENT SETUP
+----------------------------------
+All developers must configure their local environment according to the following
+specifications to ensure consistency across the team.
+
+Required Software:
+- Python 3.11 or higher (managed via pyenv)
+- Node.js 20 LTS (managed via nvm)
+- Docker Desktop 4.25+
+- Git 2.40+
+- VS Code (recommended) or JetBrains IDE
+- PostgreSQL 16 client tools
+- Redis CLI 7.0+
+- AWS CLI v2
+
+Repository Setup:
+1. Clone the monorepo: git clone git@github.com:acme-corp/platform.git
+2. Run the bootstrap script: ./scripts/bootstrap.sh
+3. Copy environment template: cp .env.example .env.local
+4. Start local services: docker compose up -d
+5. Run database migrations: python manage.py migrate
+6. Seed test data: python manage.py seed --env=local
+7. Verify setup: python manage.py test --quick
+
+Python Standards:
+- Use Poetry for dependency management (pyproject.toml, not requirements.txt).
+- Code formatter: Black (line length 100).
+- Linter: Ruff with the default rule set.
+- Type checking: mypy with strict mode enabled.
+- Minimum test coverage: 80% for all new code.
+
+JavaScript/TypeScript Standards:
+- Package manager: pnpm (not npm or yarn).
+- Framework: Next.js 14 with App Router.
+- Styling: Tailwind CSS v3 with custom design tokens.
+- Linter: ESLint with Airbnb configuration.
+- Formatter: Prettier (printWidth: 100, singleQuote: true).
+
+
+2. SOURCE CODE MANAGEMENT
+---------------------------
+Acme Corporation uses GitHub Enterprise for source code management.
+
+Branching Strategy (GitHub Flow):
+- main: Production-ready code. Protected branch — no direct pushes.
+- feature/*: Feature branches created from main. Named as feature/JIRA-123-short-description.
+- bugfix/*: Bug fix branches. Named as bugfix/JIRA-456-fix-description.
+- hotfix/*: Emergency production fixes. Named as hotfix/JIRA-789-critical-fix.
+- release/*: Release preparation branches for version tagging.
+
+Pull Request Requirements:
+- Minimum 2 approving reviews from team members.
+- All CI checks must pass (linting, tests, security scan).
+- PR description must reference the JIRA ticket number.
+- PRs must include updated documentation if APIs are changed.
+- Maximum PR size: 500 lines of changed code. Larger changes must be split.
+
+Commit Message Format (Conventional Commits):
+- feat: A new feature (e.g., feat(auth): add SSO login support)
+- fix: A bug fix (e.g., fix(api): resolve null pointer in user endpoint)
+- docs: Documentation changes
+- refactor: Code restructuring without functional changes
+- test: Adding or modifying tests
+- chore: Build process or tooling changes
+
+Code Review SLA:
+- Initial review within 4 business hours of PR creation.
+- Follow-up reviews within 2 business hours of author's response.
+- Stale PRs (no activity for 5 business days) will be automatically closed.
+
+
+3. CI/CD PIPELINE
+------------------
+All deployments are automated through GitHub Actions.
+
+Pipeline Stages:
+1. Lint & Format Check: Runs Black, Ruff, ESLint, and Prettier checks.
+2. Unit Tests: Executes the full test suite with pytest and Jest.
+3. Integration Tests: Spins up Docker containers and runs API integration tests.
+4. Security Scan: Runs Snyk for dependency vulnerabilities and Semgrep for code patterns.
+5. Build: Creates Docker images and tags with the Git SHA.
+6. Deploy to Staging: Automatic deployment to staging on merge to main.
+7. Smoke Tests: Runs health checks and critical path tests against staging.
+8. Deploy to Production: Requires manual approval from a team lead.
+
+Deployment Strategy: Blue-Green deployment on AWS ECS.
+- New version is deployed to the inactive (green) environment.
+- Health checks run for 5 minutes.
+- Traffic is switched via ALB target group swap.
+- Old (blue) environment is kept for 1 hour for quick rollback.
+
+Rollback Procedure:
+- Automatic: If health checks fail during green deployment, traffic stays on blue.
+- Manual: Run the rollback workflow in GitHub Actions, which swaps target groups back.
+- Database rollbacks require a DBA-approved migration reversal script.
+
+Environment Promotion:
+- Development → Staging: Automatic on PR merge to main.
+- Staging → Production: Manual approval via GitHub Actions environment protection rules.
+- Production hotfixes: Deployed directly via the hotfix branch pipeline (skip staging).
+
+
+4. CLOUD INFRASTRUCTURE (AWS)
+-------------------------------
+Acme Corporation runs its production infrastructure on AWS in the us-east-1 region
+with a disaster recovery setup in us-west-2.
+
+Architecture Overview:
+- Compute: Amazon ECS Fargate for containerized services (no EC2 management).
+- Load Balancing: Application Load Balancer (ALB) with SSL termination.
+- Database: Amazon RDS PostgreSQL 16 Multi-AZ with read replicas.
+- Cache: Amazon ElastiCache Redis 7.0 cluster mode enabled.
+- Storage: Amazon S3 for static assets and file uploads.
+- CDN: Amazon CloudFront for global content delivery.
+- DNS: Amazon Route 53 with health check-based failover.
+- Secrets: AWS Secrets Manager for all credentials and API keys.
+- Messaging: Amazon SQS for async job queues, SNS for notifications.
+
+Infrastructure as Code:
+- All infrastructure is defined in Terraform (v1.6+).
+- Terraform state is stored in S3 with DynamoDB locking.
+- Infrastructure changes require PR review from the Platform team.
+- Apply via CI pipeline only — no manual terraform apply in production.
+
+Cost Management:
+- Monthly AWS budget: $45,000. Alerts at 80% ($36,000) and 100%.
+- Reserved Instances for RDS (1-year term, ~40% savings).
+- Spot instances for non-critical batch processing workloads.
+- S3 Intelligent-Tiering for infrequently accessed data.
+- Weekly cost review meeting every Monday at 10 AM.
+
+Resource Naming Convention:
+- Format: acme-{environment}-{service}-{resource_type}
+- Examples: acme-prod-api-ecs-cluster, acme-staging-db-rds, acme-prod-cdn-distribution
+
+
+5. DATABASE ADMINISTRATION
+----------------------------
+Primary Database: PostgreSQL 16 on Amazon RDS Multi-AZ.
+
+Connection Details:
+- Production: acme-prod-db.cluster-xxxx.us-east-1.rds.amazonaws.com:5432
+- Staging: acme-staging-db.cluster-xxxx.us-east-1.rds.amazonaws.com:5432
+- Read Replica: acme-prod-db-ro.cluster-xxxx.us-east-1.rds.amazonaws.com:5432
+- Connection pooling: PgBouncer running as a sidecar container (max 200 connections).
+
+Migration Rules:
+- All schema changes must be backward-compatible (no breaking changes).
+- Migrations must be reversible (include both up and down methods).
+- Large table alterations (>1M rows) must use pt-online-schema-change or equivalent.
+- Migrations run automatically during deployment, before the application starts.
+- Migration files must be reviewed by a DBA for queries affecting tables with >10M rows.
+
+Backup Policy:
+- Automated daily snapshots retained for 30 days.
+- Point-in-time recovery available for the last 7 days.
+- Monthly full backups archived to S3 Glacier for 7 years (compliance requirement).
+- Backup restoration tested quarterly — results documented in Confluence.
+
+Performance Guidelines:
+- All queries must complete within 100ms at the 95th percentile.
+- Slow query logging enabled for queries exceeding 500ms.
+- Index usage is reviewed monthly; unused indexes are dropped.
+- N+1 query detection is enabled in development via django-debug-toolbar.
+- Read-heavy endpoints should use the read replica connection.
+
+
+6. API DESIGN STANDARDS
+-------------------------
+All APIs at Acme Corporation follow RESTful conventions with specific standards.
+
+Versioning: URI-based versioning. Example: /api/v1/users, /api/v2/users.
+- Major version bump for breaking changes.
+- Minor and patch changes are backward-compatible within the same version.
+- Deprecated versions are supported for 6 months after the successor launches.
+
+Request/Response Format: JSON only. Content-Type: application/json.
+
+Authentication: OAuth 2.0 with JWT tokens.
+- Access tokens expire after 15 minutes.
+- Refresh tokens expire after 7 days.
+- Tokens are issued by the Auth Service at /api/v1/auth/token.
+- All API endpoints (except /health and /auth/*) require a valid Bearer token.
+
+Rate Limiting:
+- Standard tier: 100 requests/minute per API key.
+- Premium tier: 1,000 requests/minute per API key.
+- Rate limit headers included in every response: X-RateLimit-Limit, X-RateLimit-Remaining.
+- Exceeded limits return HTTP 429 with a Retry-After header.
+
+Pagination: Cursor-based pagination for list endpoints.
+- Request: GET /api/v1/users?limit=20&cursor=eyJpZCI6MTAwfQ==
+- Response includes: data[], next_cursor, has_more.
+- Maximum page size: 100 items.
+
+Error Response Format:
+{
+    "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "The request body is invalid.",
+        "details": [
+            {"field": "email", "message": "Must be a valid email address."}
+        ],
+        "request_id": "req_abc123"
+    }
+}
+
+Standard HTTP Status Codes:
+- 200: Success
+- 201: Created
+- 204: No Content (successful delete)
+- 400: Bad Request (validation errors)
+- 401: Unauthorized (missing/invalid token)
+- 403: Forbidden (insufficient permissions)
+- 404: Not Found
+- 429: Too Many Requests
+- 500: Internal Server Error
+
+
+7. SECURITY & COMPLIANCE
+--------------------------
+Acme Corporation maintains SOC 2 Type II and GDPR compliance.
+
+Access Control:
+- Principle of least privilege for all systems.
+- Multi-factor authentication (MFA) required for all employee accounts.
+- AWS IAM roles used for service-to-service communication (no shared credentials).
+- SSH access to production is prohibited. Use AWS Systems Manager Session Manager.
+- Admin access requires approval from the Security team and is logged.
+
+Data Protection:
+- All data encrypted at rest using AES-256 (AWS KMS managed keys).
+- All data encrypted in transit using TLS 1.3.
+- PII (Personally Identifiable Information) is tagged and subject to retention policies.
+- Customer data is stored in the us-east-1 region only (data residency requirement).
+- Database field-level encryption for SSN, credit card numbers, and health data.
+
+Vulnerability Management:
+- Dependency scanning: Snyk runs on every PR and weekly on main branch.
+- Container scanning: ECR image scanning enabled for all production images.
+- Penetration testing: Conducted annually by a third-party firm (last: October 2024).
+- Bug bounty program: Active on HackerOne. Critical findings SLA: patch within 24 hours.
+
+Incident Classification:
+- SEV1 (Critical): Data breach, complete service outage. Response: Immediate.
+- SEV2 (High): Partial outage, degraded performance for >50% of users. Response: 15 min.
+- SEV3 (Medium): Minor feature unavailability, performance degradation. Response: 1 hour.
+- SEV4 (Low): Cosmetic issues, non-urgent bugs. Response: Next business day.
+
+Compliance Audits:
+- SOC 2 audit conducted annually in Q3.
+- GDPR data processing review conducted semi-annually.
+- Internal security audit conducted quarterly by the InfoSec team.
+- All audit findings must be remediated within 30 days (critical) or 90 days (non-critical).
+
+
+8. MONITORING & ALERTING
+--------------------------
+Acme Corporation uses a comprehensive monitoring stack to ensure system reliability.
+
+Tools:
+- Metrics: Datadog for infrastructure and application metrics.
+- Logs: Datadog Log Management with structured JSON logging.
+- Traces: Datadog APM with distributed tracing across services.
+- Uptime: Datadog Synthetic Monitoring for external health checks.
+- Dashboards: Grafana for custom team dashboards connected to Datadog.
+
+Key Metrics (SLIs):
+- API Latency (p99): Target < 500ms. Alert threshold: > 1000ms for 5 minutes.
+- API Error Rate: Target < 0.1%. Alert threshold: > 1% for 3 minutes.
+- API Availability: Target 99.95% monthly. Alert: any 5-minute window below 99%.
+- Database CPU: Alert threshold > 80% for 10 minutes.
+- Cache Hit Rate: Target > 95%. Alert threshold: < 85% for 15 minutes.
+- Queue Depth (SQS): Alert threshold: > 10,000 messages for 10 minutes.
+
+Alert Routing:
+- SEV1/SEV2: PagerDuty → On-call engineer → Slack #incidents channel.
+- SEV3: Slack #alerts channel → Triaged during business hours.
+- SEV4: Logged in Jira, addressed during sprint planning.
+
+SLO (Service Level Objectives):
+- 99.95% availability per calendar month.
+- p95 response time under 200ms for core API endpoints.
+- Zero data loss events per quarter.
+- Mean Time to Detection (MTTD): < 5 minutes.
+- Mean Time to Recovery (MTTR): < 30 minutes for SEV1.
+
+
+9. INCIDENT RESPONSE PROCEDURES
+----------------------------------
+When an incident is detected, follow this structured process:
+
+Step 1 — Detection & Triage (0-5 minutes):
+- Acknowledge the alert in PagerDuty.
+- Assess severity using the classification matrix in Section 7.
+- Create an incident channel in Slack: #inc-YYYY-MM-DD-short-description.
+- Notify the Incident Commander (IC) — the on-call team lead.
+
+Step 2 — Investigation (5-30 minutes):
+- IC assigns roles: Communications Lead, Technical Lead, Subject Matter Experts.
+- Check recent deployments (last 2 hours) as potential root cause.
+- Review dashboards, logs, and traces for anomalies.
+- If deployment-related, initiate rollback immediately.
+
+Step 3 — Mitigation (15-60 minutes):
+- Implement a fix or workaround to restore service.
+- For SEV1/SEV2: Post status updates to the status page every 15 minutes.
+- For database issues: Engage the on-call DBA immediately.
+- Document all actions taken in the incident Slack channel.
+
+Step 4 — Resolution & Communication:
+- Confirm service is fully restored.
+- Update status page to "Resolved."
+- Send internal notification to stakeholders.
+- For customer-impacting incidents, the Communications Lead drafts an email.
+
+Step 5 — Post-Incident Review (within 48 hours):
+- Conduct a blameless postmortem meeting.
+- Document: timeline, root cause, impact, action items.
+- Action items are filed as Jira tickets with owners and deadlines.
+- Postmortem document is published in Confluence under the Incidents space.
+- Follow-up review in 2 weeks to verify action items are completed.
+
+
+10. ON-CALL ROTATION & ESCALATION
+------------------------------------
+On-Call Schedule:
+- Rotation: Weekly, Monday 9 AM to Monday 9 AM (Eastern Time).
+- Teams: Backend, Frontend, Platform, Data Engineering.
+- Primary on-call: First responder for all alerts.
+- Secondary on-call: Backup if primary doesn't respond within 10 minutes.
+- Schedule managed in PagerDuty. Swaps must be arranged 48 hours in advance.
+
+Compensation:
+- On-call stipend: $500/week for primary, $250/week for secondary.
+- Additional $200 per incident engagement outside business hours.
+- If paged more than 3 times in a single night, the on-call engineer gets the next
+  business day off (with manager notification, no PTO deducted).
+
+Escalation Path:
+Level 1 (0-10 min): Primary on-call engineer.
+Level 2 (10-20 min): Secondary on-call engineer.
+Level 3 (20-30 min): Engineering Manager.
+Level 4 (30-45 min): VP of Engineering.
+Level 5 (45+ min): CTO.
+
+On-Call Best Practices:
+- Keep laptop and phone charged and accessible during on-call shifts.
+- Test VPN connectivity at the start of each on-call shift.
+- Familiarize yourself with the runbooks in Confluence before your shift.
+- Do not consume alcohol during on-call hours.
+- Hand off any unresolved issues to the next on-call engineer with a written summary.
+
+Runbooks: All common operational procedures are documented in Confluence under the
+Runbooks space. Each runbook includes: trigger conditions, step-by-step resolution,
+rollback procedures, and escalation criteria. Runbooks are reviewed and updated
+quarterly by the owning team.
+
+---
+END OF DOCUMENT
+For questions, contact: platform-team@acmecorp.com | Slack: #ask-platform

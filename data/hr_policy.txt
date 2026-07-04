@@ -1,0 +1,250 @@
+ACME CORPORATION — HUMAN RESOURCES POLICY HANDBOOK
+====================================================
+Effective Date: January 1, 2025
+Last Revised: March 15, 2025
+Document ID: HR-HANDBOOK-2025-v3
+
+TABLE OF CONTENTS
+-----------------
+1. Introduction
+2. Employment Classifications
+3. Paid Time Off (PTO) Policy
+4. Remote Work & Flexible Schedule Policy
+5. Performance Review Process
+6. Compensation & Benefits
+7. Code of Conduct
+8. Anti-Harassment & Discrimination Policy
+9. Disciplinary Procedures
+10. Separation & Offboarding
+
+
+1. INTRODUCTION
+---------------
+Welcome to Acme Corporation. This handbook outlines the company policies, procedures,
+and benefits that apply to all employees. Every employee is expected to read, understand,
+and comply with the policies described herein. This handbook supersedes all previous
+versions and is subject to change at the discretion of the HR department with 30 days
+written notice.
+
+Acme Corporation is an equal opportunity employer. We are committed to creating an
+inclusive environment for all employees regardless of race, color, religion, gender,
+sexual orientation, national origin, disability, age, or veteran status.
+
+
+2. EMPLOYMENT CLASSIFICATIONS
+------------------------------
+Acme Corporation classifies employees into the following categories:
+
+Full-Time Employees: Work a minimum of 40 hours per week and are eligible for the
+complete benefits package including health insurance, dental coverage, 401(k) matching,
+and paid time off.
+
+Part-Time Employees: Work between 20 and 39 hours per week. Part-time employees are
+eligible for prorated PTO benefits and may opt into the health insurance plan at their
+own expense.
+
+Contract Employees: Hired for a specific project or time period. Contract employees
+are not eligible for company benefits but receive a higher hourly rate to compensate.
+
+Interns: Temporary positions for students or recent graduates. Internships last between
+3 and 6 months. Paid interns receive a monthly stipend of $3,000. Unpaid internships
+must comply with Department of Labor guidelines.
+
+
+3. PAID TIME OFF (PTO) POLICY
+-------------------------------
+Acme Corporation provides a unified PTO bank that combines vacation, personal days,
+and sick leave into a single pool.
+
+PTO Accrual Rates:
+- Years 0-2: 15 days per year (1.25 days/month)
+- Years 3-5: 20 days per year (1.67 days/month)
+- Years 6-10: 25 days per year (2.08 days/month)
+- Years 10+: 30 days per year (2.50 days/month)
+
+Maximum Carryover: Employees may carry over up to 5 unused PTO days into the next
+calendar year. Any excess days will be forfeited on December 31st unless a written
+exception is approved by the employee's direct manager and HR.
+
+PTO Request Process:
+- Requests of 3 or fewer consecutive days require 1 week advance notice.
+- Requests of 4 to 10 consecutive days require 3 weeks advance notice.
+- Requests exceeding 10 consecutive days require 6 weeks advance notice and VP approval.
+
+Holidays: Acme Corporation observes 10 paid holidays per year: New Year's Day,
+Martin Luther King Jr. Day, Presidents' Day, Memorial Day, Independence Day,
+Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, and Christmas Day.
+
+Parental Leave: New parents (birth, adoption, or foster placement) are eligible for
+12 weeks of paid parental leave at 100% salary. An additional 4 weeks of unpaid leave
+may be taken with manager approval. Parental leave must be taken within 12 months of
+the qualifying event.
+
+Bereavement Leave: Employees are granted 5 paid days for the death of an immediate
+family member (spouse, child, parent, sibling) and 3 paid days for extended family
+members (grandparent, in-law, aunt, uncle).
+
+
+4. REMOTE WORK & FLEXIBLE SCHEDULE POLICY
+-------------------------------------------
+Acme Corporation supports a hybrid work model. The following guidelines apply:
+
+Eligibility: All full-time employees who have completed their 90-day probationary
+period are eligible for remote work privileges. Eligibility is subject to manager
+approval based on role requirements and performance.
+
+Standard Hybrid Schedule: Employees are expected to be in the office a minimum of
+2 days per week (Tuesday and Thursday are designated anchor days). The remaining
+3 days may be worked remotely.
+
+Fully Remote Exceptions: Fully remote arrangements may be approved for employees
+whose roles do not require physical presence. These arrangements require VP-level
+approval and are reviewed quarterly.
+
+Equipment: The company provides a one-time $1,500 home office stipend for remote-eligible
+employees. This covers ergonomic equipment, monitors, and peripherals. Replacement
+equipment is available every 3 years.
+
+Internet Stipend: Remote employees receive a monthly $75 internet reimbursement.
+
+Core Hours: Regardless of work location, employees must be available during core
+business hours of 10:00 AM to 3:00 PM Eastern Time for meetings and collaboration.
+
+Time Tracking: Remote employees must log their hours in the Workday system daily.
+Failure to log hours for 3 consecutive days will trigger an automatic notification
+to the employee's manager.
+
+
+5. PERFORMANCE REVIEW PROCESS
+-------------------------------
+Acme Corporation conducts performance reviews on a semi-annual basis.
+
+Review Schedule:
+- Mid-Year Review: June 1 - June 30
+- Annual Review: December 1 - December 31
+
+Rating Scale:
+- 5 — Exceptional: Consistently exceeds all expectations and delivers outstanding results.
+- 4 — Exceeds Expectations: Regularly surpasses performance goals.
+- 3 — Meets Expectations: Reliably meets all established performance objectives.
+- 2 — Needs Improvement: Falls short of expectations in one or more areas.
+- 1 — Unsatisfactory: Fails to meet minimum performance standards.
+
+Performance Improvement Plans (PIPs):
+Employees who receive a rating of 2 or below will be placed on a 90-day Performance
+Improvement Plan. The PIP will include specific, measurable goals. Failure to meet PIP
+objectives may result in termination. Employees on a PIP are not eligible for promotion
+or transfer during the PIP period.
+
+Promotion Criteria:
+- Minimum of 12 months in current role.
+- Average performance rating of 4 or above over the last two review cycles.
+- Demonstrated readiness for next-level responsibilities.
+- Manager and skip-level manager recommendation.
+
+
+6. COMPENSATION & BENEFITS
+----------------------------
+Salary Reviews: Compensation is reviewed annually during the December performance review
+cycle. Merit increases are based on individual performance, market data, and company
+financial performance. The target merit increase pool is typically 3-5% of base salary.
+
+Bonus Structure:
+- Individual Performance Bonus: Up to 10% of base salary for ratings of 4 or above.
+- Company Performance Bonus: Up to 5% of base salary when the company meets annual
+  revenue targets.
+
+Health Insurance: Acme Corporation offers three health plan options:
+- PPO Plan: $150/month employee contribution, $500 deductible, 80/20 co-insurance.
+- HMO Plan: $100/month employee contribution, $250 deductible, $30 copay for visits.
+- HDHP Plan: $50/month employee contribution, $1,500 deductible, paired with HSA.
+  Company contributes $1,000 annually to employee HSA accounts.
+
+401(k) Retirement Plan: The company matches employee contributions dollar-for-dollar
+up to 6% of base salary. Vesting schedule: 25% per year, fully vested after 4 years.
+
+Additional Benefits:
+- Dental Insurance: $25/month, covers preventive care at 100%, major work at 50%.
+- Vision Insurance: $10/month, includes annual eye exam and $200 frame allowance.
+- Life Insurance: 2x base salary provided at no cost. Supplemental coverage available.
+- Employee Assistance Program (EAP): Free confidential counseling — up to 8 sessions/year.
+- Tuition Reimbursement: Up to $5,250/year for job-related courses with grade B or above.
+- Professional Development: $2,000/year budget for conferences, certifications, and training.
+
+
+7. CODE OF CONDUCT
+--------------------
+All employees are expected to maintain the highest standards of professional behavior.
+Key principles include:
+
+Integrity: Act honestly and ethically in all business dealings.
+Confidentiality: Protect company trade secrets, customer data, and proprietary information.
+Conflicts of Interest: Disclose any personal interests that may conflict with company duties.
+Social Media: Do not represent personal opinions as company positions on social media.
+Dress Code: Business casual is the standard. Client-facing meetings require business
+professional attire. Casual Fridays allow jeans and company-branded apparel.
+
+Gifts and Entertainment: Employees may not accept gifts valued over $100 from vendors
+or clients. All gifts must be reported to the ethics hotline within 48 hours.
+
+
+8. ANTI-HARASSMENT & DISCRIMINATION POLICY
+--------------------------------------------
+Acme Corporation has zero tolerance for harassment, discrimination, or retaliation.
+
+Prohibited Conduct includes:
+- Unwelcome verbal or physical conduct based on protected characteristics.
+- Sexual harassment including unwanted advances, requests for favors, or inappropriate comments.
+- Creating a hostile, intimidating, or offensive work environment.
+- Retaliating against anyone who reports a concern or participates in an investigation.
+
+Reporting: Employees should report incidents to their manager, HR Business Partner,
+or the anonymous ethics hotline at 1-800-555-ETHIC. All reports are investigated
+within 10 business days. Confidentiality is maintained to the extent possible.
+
+Training: All employees must complete annual anti-harassment training. Managers must
+complete an additional 2-hour leadership-specific module. Training completion is
+tracked and failure to complete within the deadline may affect performance ratings.
+
+
+9. DISCIPLINARY PROCEDURES
+----------------------------
+Acme Corporation follows a progressive discipline model:
+
+Step 1 — Verbal Warning: Documented conversation with the employee about the issue.
+Step 2 — Written Warning: Formal written notice outlining the violation and expected
+         corrective action. Placed in the employee's personnel file.
+Step 3 — Final Written Warning: Notification that further violations will result in
+         termination. Employee must sign acknowledgment.
+Step 4 — Termination: Employment is ended effective immediately.
+
+Note: Serious violations (theft, violence, fraud, safety violations, substance abuse
+on premises) may result in immediate termination without progressive steps.
+
+Appeals: Employees may appeal disciplinary actions to the VP of Human Resources within
+5 business days. The appeal decision is final.
+
+
+10. SEPARATION & OFFBOARDING
+------------------------------
+Voluntary Resignation: Employees are requested to provide a minimum of 2 weeks written
+notice. Managers and directors are requested to provide 4 weeks notice.
+
+Involuntary Termination: The company will provide 2 weeks of severance pay for each
+year of service, up to a maximum of 26 weeks.
+
+Exit Procedures:
+- Return all company property (laptop, badge, keys, credit cards) on the last day.
+- Complete an exit interview with HR.
+- Health insurance coverage continues through the end of the termination month.
+- COBRA continuation coverage information will be mailed within 14 days.
+
+Non-Compete: Employees in director-level and above positions are subject to a 12-month
+non-compete agreement within the same industry and geographic region.
+
+References: Acme Corporation's policy is to confirm dates of employment and job title
+only. No performance-related information will be disclosed without written consent.
+
+---
+END OF DOCUMENT
+For questions, contact: hr@acmecorp.com | Ext. 2100
